@@ -6,15 +6,16 @@ Launcher DIY es un proyecto personal de fans. Se apoya en el trabajo de estas pe
 
 | Programa | Autoría | Licencia | Código fuente |
 | --- | --- | --- | --- |
+| Launcher DIY | DisasterM4S | GPL-3.0 o posterior | [codigo](https://github.com/DisasterM4S/launcher-diy/tree/main/codigo). El de cada versión, desde la 0.3.117, en su etiqueta |
 | Universal Pokémon Randomizer ZX 4.6.1, sin cambios | Dabomstew, Ajarmar y el equipo de UPR ZX | GPL-3.0 o posterior | [v4.6.1](https://github.com/Ajarmar/universal-pokemon-randomizer-zx/tree/v4.6.1) |
-| Adaptador del randomizador y clases de ZX modificadas para Boundless Black 2 | Launcher DIY, sobre UPR ZX | GPL-3.0 o posterior | [codigo/randomizador](codigo/randomizador) |
+| Adaptador del randomizador y clases de ZX modificadas para Boundless Black 2 | Launcher DIY, sobre UPR ZX | GPL-3.0 o posterior | [RandomizadorPokemon](https://github.com/DisasterM4S/launcher-diy/tree/main/codigo/src/LauncherDIY.App/RandomizadorPokemon) |
 | Azahar 2127.1, sin cambios | Equipo de Azahar y, antes, Citra | GPL, con las licencias de sus bibliotecas | [azahar-unified-source-2127.1.tar.xz](https://github.com/azahar-emu/azahar/releases/download/2127.1/azahar-unified-source-2127.1.tar.xz) |
 | PKHeX.Core 26.12.2 | Kaphotics y colaboradores | GPL-3.0 o posterior | [26.12.02](https://github.com/kwsch/PKHeX/tree/26.12.02) |
 | WPF-UI 4.3.0 | Leszek Pomianowski y colaboradores | MIT | [wpfui](https://github.com/lepoco/wpfui) |
 | .NET 10 | .NET Foundation y colaboradores | MIT y, en los binarios para Windows, la de Microsoft | [dotnet](https://github.com/dotnet/dotnet) |
 | Java 8u514 (Eclipse Temurin) | OpenJDK, Eclipse Adoptium y colaboradores | GPL-2.0 con excepción Classpath | [jdk8u514-b01](https://github.com/adoptium/jdk8u/tree/jdk8u514-b01) |
 
-Los textos completos están en [licencias](licencias). Los de Java van en la descarga, en `RandomizadorPokemon/Java`.
+Los textos completos están en la carpeta `licencias`. Los de Java van en la descarga, en `RandomizadorPokemon/Java`.
 
 ## Emuladores y programas que se instalan aparte
 
