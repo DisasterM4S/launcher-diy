@@ -1,0 +1,10 @@
+name: Tengo una idea
+description: Propón algo que te gustaría ver
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué te gustaría?
+    validations:
+      required: true

@@ -1,0 +1,32 @@
+name: Algo falla
+description: Cuenta qué ha pasado para poder arreglarlo
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Este mensaje es público: no pongas datos personales ni enlaces a juegos."
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué ha pasado?
+      description: Qué estabas haciendo, qué esperabas y qué ha salido. Puedes arrastrar aquí una captura.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Launcher DIY
+      description: Está abajo a la izquierda, en la aplicación.
+      placeholder: 0.3.116
+    validations:
+      required: true
+  - type: input
+    id: juego
+    attributes:
+      label: Juego y consola, si tiene que ver
+      placeholder: Pokémon Y (USA), Nintendo 3DS
+  - type: textarea
+    id: registro
+    attributes:
+      label: Registro del error
+      description: Si lo hay, está en %LOCALAPPDATA%\Launcher DIY\Registros. Antes de pegarlo, quita tu nombre de usuario de Windows si aparece.
