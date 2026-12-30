@@ -89,7 +89,7 @@ Cuando hay una versión nueva aparece un botón «Actualizar» en la barra later
 <details>
 <summary><b>¿Qué archivo descargo si entro en las versiones?</b></summary>
 
-El que empieza por `Launcher.DIY`. Los «Cambios» son para el botón «Actualizar», y «Source code» solo contiene esta página.
+El que empieza por `Launcher.DIY`. Los «Cambios» son para el botón «Actualizar», y «Source code» no contiene la aplicación.
 </details>
 
 <details>
@@ -100,13 +100,19 @@ No, solo en Windows.
 
 ## ¿Algo falla o tienes una idea?
 
-[Cuéntamelo aquí](https://github.com/DisasterM4S/launcher-diy/issues/new/choose) (hace falta una cuenta de GitHub) o escríbeme por Instagram: [@launcherdiy](https://www.instagram.com/launcherdiy/).
+[Cuéntamelo aquí](https://github.com/DisasterM4S/launcher-diy/issues/new/choose) (hace falta una cuenta de GitHub) o escríbeme por [Instagram](https://www.instagram.com/launcherdiy/) o [TikTok](https://www.tiktok.com/@launcherdiy).
 
 ## Créditos
 
 Es un proyecto personal, hecho en mi tiempo libre, que se apoya en el trabajo de otros:
 
-- [Universal Pokémon Randomizer ZX](https://github.com/Ajarmar/universal-pokemon-randomizer-zx), el randomizador.
-- [Azahar](https://github.com/azahar-emu/azahar), [melonDS](https://github.com/melonDS-emu/melonDS), [mGBA](https://mgba.io), [Dolphin](https://dolphin-emu.org), [Cemu](https://cemu.info), [Eden](https://eden-emu.dev) y [Eglantine](https://github.com/Eglantine-Community/Eglantine), los emuladores.
+- **Randomizador:** [Universal Pokémon Randomizer ZX](https://github.com/Ajarmar/universal-pokemon-randomizer-zx), de Dabomstew, Ajarmar y su equipo.
+- **Emulador incluido:** [Azahar](https://github.com/azahar-emu/azahar).
+- **Lectura de partidas:** [PKHeX](https://github.com/kwsch/PKHeX), de Kaphotics.
+- **Otros emuladores:** [melonDS](https://github.com/melonDS-emu/melonDS), [mGBA](https://mgba.io), [Dolphin](https://dolphin-emu.org), [Cemu](https://cemu.info), [Eden](https://eden-emu.dev), [Eglantine](https://github.com/Eglantine-Community/Eglantine), [Lichii](https://github.com/zortos293/Lichii) y [Fritchii](https://github.com/Frizti/Fritchii).
+- **Jugar con amigos:** [SS Link](https://github.com/SamuelFriasNieto/ss-link).
+- **Imágenes y sonidos:** [PokeAPI](https://github.com/PokeAPI/sprites), [Pokémon Showdown](https://pokemonshowdown.com), [Libretro](https://github.com/libretro-thumbnails) y [LaunchBox](https://gamesdb.launchbox-app.com).
+
+La lista completa, con licencias y enlaces al código, está en [Créditos y licencias](CREDITOS.md). El [código del randomizador](codigo/randomizador) también está aquí.
 
 Launcher DIY es un proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. Pokémon y los nombres de los juegos y consolas son marcas de sus dueños.
