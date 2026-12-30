@@ -89,7 +89,7 @@ Cuando hay una versión nueva aparece un botón «Actualizar» en la barra later
 <details>
 <summary><b>¿Qué archivo descargo si entro en las versiones?</b></summary>
 
-El que empieza por `Launcher.DIY`. Los «Cambios» son para el botón «Actualizar», y «Source code» no contiene la aplicación.
+El que empieza por `Launcher.DIY`. Los «Cambios» son para el botón «Actualizar», y «Source code» es el código para programadores.
 </details>
 
 <details>
@@ -113,6 +113,6 @@ Es un proyecto personal, hecho en mi tiempo libre, que se apoya en el trabajo de
 - **Jugar con amigos:** [SS Link](https://github.com/SamuelFriasNieto/ss-link).
 - **Imágenes y sonidos:** [PokeAPI](https://github.com/PokeAPI/sprites), [Pokémon Showdown](https://pokemonshowdown.com), [Libretro](https://github.com/libretro-thumbnails) y [LaunchBox](https://gamesdb.launchbox-app.com).
 
-La lista completa, con licencias y enlaces al código, está en [Créditos y licencias](CREDITOS.md). El [código del randomizador](codigo/randomizador) también está aquí.
+La lista completa, con licencias y enlaces al código, está en [Créditos y licencias](CREDITOS.md). El [código de Launcher DIY](codigo) también está aquí, con licencia [GPL-3.0](LICENSE).
 
 Launcher DIY es un proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. Pokémon y los nombres de los juegos y consolas son marcas de sus dueños.
