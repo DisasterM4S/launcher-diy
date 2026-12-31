@@ -10,10 +10,12 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# La raíz del proyecto.
+$repo = Split-Path -Parent $PSScriptRoot
 
-$appProject = Join-Path $PSScriptRoot 'src\LauncherDIY.App\LauncherDIY.App.csproj'
+$appProject = Join-Path $repo 'src\LauncherDIY.App\LauncherDIY.App.csproj'
 $buildFolder = Join-Path (Split-Path -Parent $appProject) 'bin\publicar'
-$outputFolder = if ([IO.Path]::IsPathRooted($Salida)) { $Salida } else { Join-Path $PSScriptRoot $Salida }
+$outputFolder = if ([IO.Path]::IsPathRooted($Salida)) { $Salida } else { Join-Path $repo $Salida }
 $executable = Join-Path $outputFolder 'Launcher DIY.exe'
 
 if ([bool]$PokemonZxJar -ne [bool]$JavaJdk) {

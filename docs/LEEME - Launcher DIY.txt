@@ -168,7 +168,7 @@ CRÉDITOS
 - Randomizador: Universal Pokémon Randomizer ZX. Emulador de 3DS: Azahar. Lectura de partidas: PKHeX.
   Sprites: PokeAPI. Gritos: Pokémon Showdown. Carátulas: Libretro y LaunchBox.
 - La lista completa y las licencias están en la carpeta "Licencias". El código de Launcher DIY es público:
-  https://github.com/DisasterM4S/launcher-diy/tree/main/codigo
+  https://github.com/DisasterM4S/launcher-diy
 - Es un proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company.
 
 PROBLEMAS FRECUENTES

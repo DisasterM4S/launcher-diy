@@ -2,8 +2,8 @@
 # guía de docs y los emuladores del zip anterior, que no cambian de una versión a otra.
 # Antes de darlo por bueno comprueba que la versión es la que se pide, que el randomizador es el del código, y que no
 # lleva juegos, partidas ni datos de este PC.
-# Uso: .\Empaquetar.ps1 -Version 0.3.51
-#      .\Empaquetar.ps1 -Version 0.3.51 -Privado 'mi-correo','mi-alias'   (textos que tampoco pueden aparecer dentro)
+# Uso: .\scripts\Empaquetar.ps1 -Version 0.3.51
+#      .\scripts\Empaquetar.ps1 -Version 0.3.51 -Privado 'mi-correo','mi-alias'   (textos que tampoco pueden aparecer dentro)
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Version,
@@ -15,16 +15,18 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# La raíz del proyecto.
+$repo = Split-Path -Parent $PSScriptRoot
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 
-function Get-FullPath([string]$Path) { if ([IO.Path]::IsPathRooted($Path)) { $Path } else { Join-Path $PSScriptRoot $Path } }
+function Get-FullPath([string]$Path) { if ([IO.Path]::IsPathRooted($Path)) { $Path } else { Join-Path $repo $Path } }
 
 $root = 'Launcher DIY/'
 $guideName = 'LEEME - Launcher DIY.txt'
 $source = Get-FullPath $Carpeta
-$artifacts = Join-Path $PSScriptRoot 'artifacts'
+$artifacts = Join-Path $repo 'artifacts'
 $target = if ($Salida) { Get-FullPath $Salida } else { Join-Path $artifacts "Launcher DIY $Version - Pokemon Nuzlocke.zip" }
-$guide = Get-Content -LiteralPath (Join-Path $PSScriptRoot "docs\$guideName") -Raw -Encoding UTF8
+$guide = Get-Content -LiteralPath (Join-Path $repo "docs\$guideName") -Raw -Encoding UTF8
 
 if (-not $Anterior) {
     $Anterior = Get-ChildItem -LiteralPath $artifacts -Filter 'Launcher DIY * - *.zip' -File | Where-Object { $_.FullName -ne $target } |
@@ -38,11 +40,11 @@ $built = (Get-Item -LiteralPath $executable).VersionInfo.ProductVersion -replace
 if ($built -ne $Version) { throw "La carpeta publicada es la $built, no la $Version. Cambia <Version> y ejecuta Publicar.ps1." }
 
 # El randomizador publicado tiene que ser el del código: ni falta una pieza ni sobra una de antes.
-$java = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src\LauncherDIY.App\RandomizadorPokemon') -Filter 'DiyPokemon*.java' | ForEach-Object BaseName)
+$java = @(Get-ChildItem -LiteralPath (Join-Path $repo 'src\LauncherDIY.App\RandomizadorPokemon') -Filter 'DiyPokemon*.java' | ForEach-Object BaseName)
 $classes = @(Get-ChildItem -LiteralPath (Join-Path $source 'RandomizadorPokemon') -Filter 'DiyPokemon*.class' | ForEach-Object { $_.BaseName -replace '\$.*$' } | Sort-Object -Unique)
 $difference = @(Compare-Object $java $classes)
 if ($difference) { throw "El randomizador publicado no es el del código: $(($difference | ForEach-Object InputObject) -join ', ')." }
-$java = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src\LauncherDIY.App\RandomizadorPokemon\Boundless') -Include '*.java', '*.ini' -File -Recurse | ForEach-Object BaseName | Sort-Object)
+$java = @(Get-ChildItem -LiteralPath (Join-Path $repo 'src\LauncherDIY.App\RandomizadorPokemon\Boundless') -Include '*.java', '*.ini' -File -Recurse | ForEach-Object BaseName | Sort-Object)
 $classes = @(Get-ChildItem -LiteralPath (Join-Path $source 'RandomizadorPokemon\Boundless') -Include '*.class', '*.ini' -File -Recurse | ForEach-Object { $_.BaseName -replace '\$.*$' } | Sort-Object -Unique)
 $difference = @(Compare-Object $java $classes)
 if ($difference) { throw "Las clases de Boundless Black 2 publicadas no son las del código: $(($difference | ForEach-Object InputObject) -join ', ')." }
@@ -86,10 +88,9 @@ try {
         Add-Bytes $guideName ($utf8.GetPreamble() + $utf8.GetBytes($text)) $now
 
         # Las licencias de lo que va dentro. El código que pide la GPL está en la página del proyecto (Publicar-Codigo.ps1).
-        $legal = Join-Path $PSScriptRoot 'docs\Licencias'
-        foreach ($file in Get-ChildItem -LiteralPath $legal -File) {
-            $name = if ($file.Name -eq 'CREDITOS.md') { 'CREDITOS.txt' } else { $file.Name }
-            Add-Bytes "Licencias/$name" ([IO.File]::ReadAllBytes($file.FullName)) $now
+        Add-Bytes 'Licencias/CREDITOS.txt' ([IO.File]::ReadAllBytes((Join-Path $repo 'CREDITOS.md'))) $now
+        foreach ($file in Get-ChildItem -LiteralPath (Join-Path $repo 'docs\licencias') -File) {
+            Add-Bytes "Licencias/$($file.Name)" ([IO.File]::ReadAllBytes($file.FullName)) $now
         }
 
         $emulators = @($before.Entries | Where-Object { $_.FullName -like "$($root)Emuladores/*" -and -not $_.FullName.EndsWith('/') })

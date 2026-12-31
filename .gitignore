@@ -1,0 +1,13 @@
+# Compilación e IDE
+bin/
+obj/
+artifacts/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Datos locales
+.env
+*.pfx
+*.p12

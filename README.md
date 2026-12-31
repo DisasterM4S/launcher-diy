@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="imagenes/portada.png" alt="Launcher DIY: tus juegos y tus lockes, en un solo sitio. Gratis para Windows" width="820">
+  <img src="docs/imagenes/portada.png" alt="Launcher DIY: tus juegos y tus lockes, en un solo sitio. Gratis para Windows" width="820">
 </p>
 
 <p align="center">
@@ -42,9 +42,9 @@
 
 | Tu biblioteca | El randomizador |
 | :---: | :---: |
-| ![Biblioteca de Nintendo DS con nueve juegos](imagenes/biblioteca.jpg) | ![Opciones para randomizar Pokémon Rubí Omega](imagenes/randomizador.jpg) |
+| ![Biblioteca de Nintendo DS con nueve juegos](docs/imagenes/biblioteca.jpg) | ![Opciones para randomizar Pokémon Rubí Omega](docs/imagenes/randomizador.jpg) |
 | **Inicio** | **Cromos** |
-| ![Pantalla de inicio con la partida en marcha](imagenes/inicio.jpg) | ![Álbum de cromos](imagenes/cromos.jpg) |
+| ![Pantalla de inicio con la partida en marcha](docs/imagenes/inicio.jpg) | ![Álbum de cromos](docs/imagenes/cromos.jpg) |
 
 ## Consolas
 
@@ -113,6 +113,6 @@ Es un proyecto personal, hecho en mi tiempo libre, que se apoya en el trabajo de
 - **Jugar con amigos:** [SS Link](https://github.com/SamuelFriasNieto/ss-link).
 - **Imágenes y sonidos:** [PokeAPI](https://github.com/PokeAPI/sprites), [Pokémon Showdown](https://pokemonshowdown.com), [Libretro](https://github.com/libretro-thumbnails) y [LaunchBox](https://gamesdb.launchbox-app.com).
 
-La lista completa, con licencias y enlaces al código, está en [Créditos y licencias](CREDITOS.md). El [código de Launcher DIY](codigo) también está aquí, con licencia [GPL-3.0](LICENSE).
+La lista completa, con licencias y enlaces al código, está en [Créditos y licencias](CREDITOS.md). Launcher DIY es de código abierto, con licencia [GPL-3.0](LICENSE). Si quieres compilarlo, mira [cómo se hace](docs/COMPILAR.md).
 
 Launcher DIY es un proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. Pokémon y los nombres de los juegos y consolas son marcas de sus dueños.
