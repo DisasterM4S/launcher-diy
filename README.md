@@ -25,6 +25,24 @@
 > [!NOTE]
 > La primera vez, Windows puede decir «Windows protegió su PC». Sale porque la aplicación no está firmada (el certificado es de pago). Pulsa **Más información** y después **Ejecutar de todas formas**.
 
+### ¿Prefieres que te ayude una IA?
+
+Copia este texto y pégalo en la que uses, desde el PC. Si puede actuar en tu ordenador, como Codex o Claude Code, lo instala ella. Si es un chat normal, como ChatGPT o Claude, te guía paso a paso.
+
+```text
+Ayúdame a instalar Launcher DIY en mi PC con Windows 10 u 11 de 64 bits.
+Página oficial: https://github.com/DisasterM4S/launcher-diy
+
+Si puedes ejecutar órdenes en mi PC, hazlo tú. Si no, guíame paso a paso y espera a que te confirme cada uno.
+
+1. Entra en la última versión publicada y descarga el archivo «Launcher.DIY.[versión].-.Pokemon.Nuzlocke.zip» y su «.sha256». No descargues los que empiezan por «Cambios».
+2. Calcula el SHA-256 del zip y compáralo con el código del archivo .sha256. Compara solo el código: el nombre del archivo puede ser distinto. Si el código no coincide, para y avísame.
+3. Descomprime el zip en C:\Juegos. Ya trae dentro la carpeta «Launcher DIY». Si C:\Juegos\Launcher DIY ya existe, no borres ni sobrescribas nada y pregúntame.
+4. Crea en el escritorio un acceso directo a «C:\Juegos\Launcher DIY\Launcher DIY.exe» y ábrelo.
+
+No desactives el antivirus ni ninguna protección de Windows. Si sale «Windows protegió su PC», explícame qué significa y deja que decida yo. No descargues juegos: los pongo yo.
+```
+
 **No incluye juegos: los pones tú.** Los de Nintendo 3DS tienen que estar descifrados.
 
 ## Qué puedes hacer
