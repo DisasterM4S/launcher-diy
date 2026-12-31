@@ -63,7 +63,7 @@ public partial class MainWindow
     private async Task CheckAppUpdateAsync()
     {
         AppVersionText.Text = $"Versión {AppUpdates.Current.ToString(3)}";
-        appUpdate = await AppUpdates.CheckAsync(updateCancellation.Token);
+        appUpdate = await AppUpdates.CheckAsync(DataRoot, updateCancellation.Token);
         if (appUpdate is null) return;
         AppUpdateButton.Content = $"⬇  Actualizar a {appUpdate.Version.ToString(3)}";
         AppUpdateButton.ToolTip = "Descarga la nueva versión de Launcher DIY y la instala. Tus juegos, partidas y ajustes se conservan.";

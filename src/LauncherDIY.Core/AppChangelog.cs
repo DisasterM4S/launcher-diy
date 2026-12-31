@@ -17,6 +17,9 @@ public static class AppChangelog
 
     public static IReadOnlyList<Entry> Entries { get; } =
     [
+        V("0.3.118",
+            New("Versiones de prueba: si instalas una a mano, el botón «Actualizar» te ofrece también las siguientes. Puedes dejarlo en Ajustes > Launcher DIY. Quien usa la versión normal no nota ningún cambio."),
+            Fixed("La guía y los créditos de la carpeta «Licencias» enlazaban a una página del código que ya no existe.")),
         V("0.3.117",
             New("La descarga trae la carpeta «Licencias», con los créditos y las licencias de los programas en los que se apoya Launcher DIY."),
             New("El código de Launcher DIY ya es público, con licencia GPL-3.0. Está en la página del proyecto en GitHub.")),

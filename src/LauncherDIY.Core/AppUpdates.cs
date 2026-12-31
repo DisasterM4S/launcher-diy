@@ -56,40 +56,52 @@ public static class AppUpdates
     }
 
     // The newest release when it is newer than this program; null otherwise or when GitHub cannot be reached.
-    public static async Task<Release?> CheckAsync(CancellationToken cancellation)
+    // Who tries the versions before (TestVersions) also gets those.
+    public static async Task<Release?> CheckAsync(string dataRoot, CancellationToken cancellation)
+    {
+        var (published, release) = await LookAsync(Repository, cancellation).ConfigureAwait(false);
+        var before = TestVersions.Read(dataRoot);
+        if (!TestVersions.Joins(before, published, Current)) return release;
+        if (before is null) TestVersions.Write(dataRoot, true);
+        return TestVersions.Newest(release, (await LookAsync(TestVersions.Repository, cancellation).ConfigureAwait(false)).Newer);
+    }
+
+    // The last version of a repository, and its release when it is newer than this program.
+    private static async Task<(Version? Last, Release? Newer)> LookAsync(string repository, CancellationToken cancellation)
     {
         try
         {
-            using var response = await Http.GetAsync($"https://api.github.com/repos/{Repository}/releases/latest", cancellation)
+            using var response = await Http.GetAsync($"https://api.github.com/repos/{repository}/releases/latest", cancellation)
                 .ConfigureAwait(false);
             // GitHub answers 60 API requests an hour per connection, shared with the emulator updates.
-            if (!response.IsSuccessStatusCode) return await CheckWebAsync(Current, cancellation).ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode) return await CheckWebAsync(repository, Current, cancellation).ConfigureAwait(false);
             var release = await response.Content.ReadFromJsonAsync<GitHubRelease>(cancellation).ConfigureAwait(false);
-            return release is null ? null : Pick(release, Current);
+            return release is null ? default : (Parse(release.TagName ?? ""), Pick(release, Current));
         }
         catch (Exception error) when (error is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
         {
-            return null;
+            return default;
         }
     }
 
     // The same check without the API: the "latest" page redirects to the tag, and the files have fixed names.
-    public static async Task<Release?> CheckWebAsync(Version current, CancellationToken cancellation)
+    public static async Task<(Version? Last, Release? Newer)> CheckWebAsync(string repository, Version current, CancellationToken cancellation)
     {
-        using var page = await Http.GetAsync($"https://github.com/{Repository}/releases/latest",
+        using var page = await Http.GetAsync($"https://github.com/{repository}/releases/latest",
             HttpCompletionOption.ResponseHeadersRead, cancellation).ConfigureAwait(false);
         var tag = page.RequestMessage?.RequestUri?.Segments[^1] ?? "";
-        if (!page.IsSuccessStatusCode || Parse(tag) is not { } version || version <= current) return null;
-        var zip = new Uri($"https://github.com/{Repository}/releases/download/{tag}/Launcher.DIY.{version}.-.Pokemon.Nuzlocke.zip");
+        if (!page.IsSuccessStatusCode || Parse(tag) is not { } version) return default;
+        if (version <= current) return (version, null);
+        var zip = new Uri($"https://github.com/{repository}/releases/download/{tag}/Launcher.DIY.{version}.-.Pokemon.Nuzlocke.zip");
         async Task<Package?> Look(Uri file)
         {
             using var head = await Http.SendAsync(new HttpRequestMessage(HttpMethod.Head, file), cancellation).ConfigureAwait(false);
             return head.IsSuccessStatusCode ? new(file, head.Content.Headers.ContentLength ?? 0, new Uri(file + ".sha256"), null) : null;
         }
-        var changes = new Uri($"https://github.com/{Repository}/releases/download/{tag}/{UpdateChanges.NameOf(current, version).Replace(' ', '.')}");
-        return await Look(zip).ConfigureAwait(false) is { } full
+        var changes = new Uri($"https://github.com/{repository}/releases/download/{tag}/{UpdateChanges.NameOf(current, version).Replace(' ', '.')}");
+        return (version, await Look(zip).ConfigureAwait(false) is { } full
             ? new Release(version, tag, zip, full.Size, full.Checksum, null, "", await Look(changes).ConfigureAwait(false))
-            : null;
+            : null);
     }
 
     public static Release? Pick(GitHubRelease release, Version current)
