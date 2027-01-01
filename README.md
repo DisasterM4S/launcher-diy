@@ -8,7 +8,7 @@
 </p>
 
 <h3 align="center">
-  <a href="https://github.com/DisasterM4S/launcher-diy/releases/download/v0.3.122/Launcher.DIY.0.3.122.-.Pokemon.Nuzlocke.zip">⬇️ Descargar para Windows</a>
+  <a href="https://github.com/DisasterM4S/launcher-diy/releases/download/v0.3.123/Launcher.DIY.0.3.123.-.Pokemon.Nuzlocke.zip">⬇️ Descargar para Windows</a>
 </h3>
 
 <p align="center">
