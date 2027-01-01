@@ -17,6 +17,16 @@ public static class AppChangelog
 
     public static IReadOnlyList<Entry> Entries { get; } =
     [
+        V("0.3.122",
+            New("Si cierras Launcher DIY con un juego abierto, sigue en marcha junto al reloj para que no se paren el Nuzlocke, las copias de la partida, el menú de Select ni lo demás. Se cierra solo cuando terminas de jugar. Para verlo antes, pulsa su icono o ábrelo otra vez; con el botón derecho puedes cerrarlo del todo.")),
+        V("0.3.121",
+            New("Randomizador: opción «El Mineral Evolutivo evita evolucionar». Un Pokémon que lo lleve equipado no evoluciona al subir de nivel ni por intercambio, y ya no tienes que cancelar cada vez. De Pokémon Negro y Blanco a Ultrasol y Ultraluna."),
+            Fixed("Ruleta y cartas de medalla: en melonDS, si sacabas del PC a un Pokémon lesionado, la pantalla podía quedarse en negro y volvía a la caja sin explicación. Ahora un aviso sobre el juego te dice quién ha vuelto y cuándo podrá luchar."),
+            Fixed("La ventana para elegir quién entra en tu equipo aparece al momento, aunque tengas cientos de Pokémon en las cajas.")),
+        V("0.3.120",
+            Fixed("Fritchii: si se actualizaba desde el propio emulador, Launcher DIY seguía mostrando la versión antigua y ofreciendo la actualización. Ahora muestra la que tienes de verdad.")),
+        V("0.3.119",
+            Changed("«Recibir versiones de prueba» está ahora siempre en Ajustes > Launcher DIY, apagado si no lo has usado. Al encenderlo, el botón «Actualizar» te ofrece cada versión antes que a los demás.")),
         V("0.3.118",
             New("Versiones de prueba: si instalas una a mano, el botón «Actualizar» te ofrece también las siguientes. Puedes dejarlo en Ajustes > Launcher DIY. Quien usa la versión normal no nota ningún cambio."),
             Fixed("La guía y los créditos de la carpeta «Licencias» enlazaban a una página del código que ya no existe.")),
