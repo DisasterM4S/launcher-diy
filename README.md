@@ -55,6 +55,7 @@ No desactives el antivirus ni ninguna protección de Windows. Si sale «Windows 
 | 💀 **Nuzlocke** | Capturas por zona, muerte permanente, viales, ruleta y cartas de medalla. Cada juego admite unas opciones. |
 | 🏅 **Mi partida** | Equipo, medallas, horas, caídos y copias de cada guardado. |
 | ⏸️ **Todo con Select** | Mantén pulsado Select mientras juegas y mira evoluciones, movimientos o rutas pendientes. |
+| 🕒 **Te acompaña mientras juegas** | Aunque cierres la ventana, sigue junto al reloj hasta que terminas de jugar, y luego se cierra solo. |
 | 🃏 **Cromos y cápsulas** | Ganas sobres y premios solo por jugar. Sin pagar nada. |
 | 🏆 **Torneos** | Combates con tus amigos y clasificación compartida. |
 
@@ -96,6 +97,14 @@ Tienes que usar los tuyos. Aquí no se reparten ni se enlazan.
 <summary><b>Al abrir un juego dice que falta Visual C++ o un archivo como MSVCP140.dll</b></summary>
 
 Instala [Visual C++ de Microsoft](https://aka.ms/vc14/vc_redist.x64.exe), que es gratis, y vuelve a abrir el juego.
+</details>
+
+<details>
+<summary><b>¿Puedo cerrar Launcher DIY mientras juego?</b></summary>
+
+Sí, puedes cerrar su ventana. Si hay un juego abierto, se queda junto al reloj (quizá dentro de la flecha de iconos ocultos), porque el Nuzlocke, los viales, la ruleta, las copias de la partida, el menú de Select y el tiempo de juego lo necesitan en marcha. Cuando terminas de jugar, se cierra solo.
+
+Para volver a verlo, pulsa su icono o ábrelo otra vez. Con clic derecho > «Cerrar del todo» se cierra de verdad, y todo eso deja de funcionar hasta que vuelvas a abrir el juego con «Jugar».
 </details>
 
 <details>
