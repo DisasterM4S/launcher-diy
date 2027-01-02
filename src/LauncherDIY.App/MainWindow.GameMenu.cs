@@ -47,7 +47,7 @@ public partial class MainWindow
     {
         var platform = Current.Platform;
         var edit = !initialLoad.IsReadOnly;
-        var shares = row.Exists && SharedRuns.Supports(row.Entry.PlatformId);
+        var shares = row.Exists && SharedRuns.Supports(row.Entry);
         var both = shares && shared.Active && shared.IdOf(row.Entry.Id) is not null;
         var reads = row is { Exists: true, Game: not null } && PokemonRandomizer.Reads(platform, row.FilePath);
         var variant = row.Exists && File.Exists(PokemonRandomizationCode.SidecarPath(row.FilePath));

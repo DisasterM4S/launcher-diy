@@ -4,6 +4,26 @@ Lo que ha traído cada versión, de la más nueva a la más antigua. Es la misma
 
 Algunas versiones solo salieron en pruebas: lo que traían viene también en la siguiente. Para descargar la última, ve a la [página principal](README.md).
 
+## 0.3.132
+
+- **Nuevo:** Leyendas Pokémon: Arceus ya tiene Nuzlocke asistido, muerte permanente, límite de nivel, Viales, equipo rotatorio, ruleta, cartas e intercambios prodigiosos. En lugar de medallas cuentan ocho hitos de la historia: los cinco señoriales y los combates del final.
+- **Nuevo:** También en Arceus: reglas del final, Aero Ball en las tiendas, texto rápido, aviso de guardado y exportar el equipo para Pokémon Showdown. Para las opciones nuevas hay que crear una versión nueva y abrirla desde Launcher DIY.
+- **Nuevo:** Arceus tiene ahora «Evoluciones y movimientos», «¿Dónde sale?», «Ficha de Pokémon», «Zonas por capturar», «¿Qué Ball lanzo?», «Equipo en directo» y los próximos rivales.
+- **Nuevo:** En «Tus cajas» puedes cambiar los niveles de esfuerzo de tus Pokémon de Arceus. Antes de guardar se hace una copia de la partida.
+- **Nuevo:** «Seguir en otro PC» también lleva tus randomizados de Arceus. El otro PC necesita tener el juego original.
+- **Arreglado:** Con el juego en una pantalla y Launcher DIY en otra, el menú de Select, la ruleta, las cartas y el aviso para salir podían aparecer fuera de la pantalla o demasiado grandes. Ahora salen siempre sobre el juego.
+
+## 0.3.131
+
+- **Nuevo:** Leyendas Pokémon: Arceus también tiene la opción de los shiny: salen 1 de cada 1024 veces en lugar de 1 de cada 4096. Necesita la actualización 1.1.1 del juego, y hay que crear una versión nueva.
+
+## 0.3.130
+
+- **Nuevo:** Randomizador de Leyendas Pokémon: Arceus, de Nintendo Switch: iniciales, salvajes (también los alfa y las apariciones masivas), entrenadores, tipos, movimientos, evoluciones, objetos, tiendas, curva de nivel y mucho más. Cada opción explica qué hace en este juego.
+- **Nuevo:** Necesitas que Arceus ya te funcione en Eden. El randomizado es un archivo pequeño que usa tu juego, tiene su propia partida y no toca la del Arceus normal. Ábrelo siempre con «Jugar».
+- **Nuevo:** La ficha, «Mi partida» y «Tus cajas» leen la partida de Arceus, y se hace una copia cada vez que guardas jugando desde Launcher DIY.
+- **Cambiado:** En el Arceus randomizado, los primeros Bidoof, Starly y Shinx no cambian porque la historia pide capturarlos, y los mapas de hábitat de la Pokédex del juego enseñan los sitios originales.
+
 ## 0.3.129
 
 - **Nuevo:** Las fichas de Pokémon Z y Pokémon Añil explican cómo activar su propio Modo Random. En Pokémon Z hay que pasarse el juego una vez, y la ficha te dice si ya lo tienes desbloqueado.

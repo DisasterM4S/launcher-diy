@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using LauncherDIY.Arceus;
 using LauncherDIY.Core;
 
 namespace LauncherDIY.App;
@@ -82,6 +83,23 @@ public partial class MainWindow
         }
         if (!ready) return;
 
+        // A variant of Arceus has its own Eden. The first time it has to copy it.
+        var player = executable;
+        if (!link && ArceusVariant.Is(row.FilePath))
+            try
+            {
+                ShowStatus($"Preparando «{row.Name}»…");
+                player = (await Task.Run(() => ArceusEden.Prepare(row.FilePath, executable))).Executable;
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException)
+            {
+                launching = false;
+                HoldMusic();
+                UpdateActions();
+                ShowStatus(error is GameUnreadableException or ArceusEden.NotReadyException ? error.Message : "No se pudo preparar la versión randomizada. " + error.Message, true);
+                return;
+            }
+
         PauseAutoCopy();
         UpdateActions();
         ShowStatus($"Abriendo {emulatorName}…");
@@ -149,10 +167,18 @@ public partial class MainWindow
                 onStarted = processId => _ = Task.Run(() =>
                     MelonSession.WatchAsync(processId, row.FilePath, new GymScreen(processId, melon), progress, row.Entry.ExportShowdown, showdownCancellation.Token));
             }
+            // Leyendas Pokémon: Arceus. Its original game is only looked at for the team for Showdown.
+            if (platform.Id == "switch" && PokemonGames.IsArceus(row.FilePath))
+            {
+                var progress = new Progress<string>(message => ShowStatus(message));
+                var eden = executable!;
+                onStarted = processId => _ = Task.Run(() =>
+                    EdenSession.WatchAsync(processId, row.FilePath, new GymScreen(processId, eden, hisui: true), progress, row.Entry.ExportShowdown, showdownCancellation.Token));
+            }
             if (platform.Id is "3ds" or "ds") _ = NameMachines(platform, row.FilePath);
             if (live is not null && LiveTeam.Supports(row.FilePath)) live.Follow(row.FilePath, row.Name);
             var before = await RunBeforePlaying(row, platform, executable);
-            var result = await EmulatorLauncher.StartAsync(platform, row.Entry, executable, processId =>
+            var result = await EmulatorLauncher.StartAsync(platform, row.Entry, player, processId =>
             {
                 onStarted?.Invoke(processId);
                 if (!link)

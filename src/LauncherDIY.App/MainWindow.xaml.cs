@@ -37,6 +37,8 @@ public partial class MainWindow : Window
         coverImages = new CoverImages(coversPath);
         initialLoad = store.Load();
         state = initialLoad.State;
+        ArceusEden.Games = () => state.Games.Where(game => game.PlatformId == "switch").Select(game => game.FilePath).ToList();
+        ArceusEden.Emulator = () => GetEngineExecutable(PlatformCatalog.Get("switch"));
         StartTheme();
         TextSize.Start(DataRoot);
         InitializeComponent();

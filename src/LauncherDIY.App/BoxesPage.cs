@@ -78,7 +78,7 @@ internal sealed partial class BoxesPage : UserControl
         back.Click += (_, _) =>
         {
             if (writing) return;
-            if (pending.Count > 0 && !Dialog.Yes(this, title, "¿Salir sin guardar los cambios?", $"{Waiting()} con EVs que aún no están en tu partida.", "_Salir sin guardar", "_Seguir aquí", careful: true)) return;
+            if (pending.Count > 0 && !Dialog.Yes(this, title, "¿Salir sin guardar los cambios?", $"{Waiting()} con {Evs} que aún no están en tu partida.", "_Salir sin guardar", "_Seguir aquí", careful: true)) return;
             BackRequested?.Invoke();
         };
         body.Children.Add(Text($"Leyendo tu equipo y tus cajas de «{game}»…", 13.5, "MutedBrush", margin: new Thickness(4)));
