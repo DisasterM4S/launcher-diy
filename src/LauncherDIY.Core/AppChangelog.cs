@@ -17,6 +17,18 @@ public static class AppChangelog
 
     public static IReadOnlyList<Entry> Entries { get; } =
     [
+        V("0.3.128",
+            New("Elige con qué botones del mando sales del juego: de dos a cuatro, también los gatillos y los sticks al pulsarlos. Está en Ajustes, en «Botones para salir del juego». Si no lo cambias, siguen siendo los dos del centro.")),
+        V("0.3.127",
+            New("Sección PC para los juegos de Pokémon hechos por fans, probada con Pokémon Z y Pokémon Añil. Arrastra la carpeta del juego a la ventana: se abre sin emulador y se cuenta el tiempo que juegas."),
+            New("La ficha y «Mi partida» de esos juegos enseñan tu equipo, tus medallas y el tiempo jugado. También se ven en el modo sofá."),
+            New("Cada vez que guardas en uno de ellos jugando desde Launcher DIY se hace una copia de la partida. «Volver a ella» la recupera, y la que tenías también se queda guardada."),
+            New("También puedes añadir cualquier otro juego de PC por su archivo .exe. De esos, Launcher DIY solo cuenta el tiempo.")),
+        V("0.3.126",
+            Changed("Randomizador: las familias ya no se repiten entre los salvajes y los iniciales, regalos, fósiles, huevos e intercambios, tampoco los prodigiosos. Si dejas algo de eso como en el juego original, puede quedar alguna repetida. Hay que crear la variante de nuevo, y la misma semilla da otro resultado."),
+            Changed("Los huevos de la ruleta y de las cartas de medalla son de familias que no salen en ningún otro sitio. Si ya las tienes todas, te toca otra que te falte."),
+            Changed("En Pokémon Boundless Black 2 y Renegade Platinum hay más Pokémon fijos que familias: allí, parte de los regalos y combates fijos sigue coincidiendo con los salvajes."),
+            Fixed("Pokémon X e Y: dos intercambios prodigiosos de la misma partida ya no pueden darte el mismo Pokémon.")),
         V("0.3.125",
             New("Puedes añadir juegos en zip, 7z y rar sin extraerlos antes. Launcher DIY los deja en una carpeta junto al archivo."),
             New("En Ajustes, «¿Algo no funciona?» revisa los emuladores, Visual C++, Azahar, los permisos y tus juegos, te dice cómo arreglarlo y copia un informe sin datos personales para pedir ayuda."),
