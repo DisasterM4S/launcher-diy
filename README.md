@@ -25,6 +25,8 @@
 > [!NOTE]
 > La primera vez, Windows puede decir «Windows protegió su PC». Sale porque la aplicación no está firmada (el certificado es de pago). Pulsa **Más información** y después **Ejecutar de todas formas**.
 
+📖 **¿Te atascas o quieres jugar con amigos?** La [guía paso a paso](GUIA.md) explica con imágenes cómo instalar Launcher DIY y SS Link.
+
 ### ¿Prefieres que te ayude una IA?
 
 Copia este texto y pégalo en la que uses, desde el PC. Si puede actuar en tu ordenador, como Codex o Claude Code, lo instala ella. Si es un chat normal, como ChatGPT o Claude, te guía paso a paso.
