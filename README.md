@@ -12,7 +12,7 @@
 </h3>
 
 <p align="center">
-  Windows 10 u 11 de 64 bits · unos 190 MB · <a href="https://github.com/DisasterM4S/launcher-diy/releases/latest">novedades de la última versión</a><br>
+  Windows 10 u 11 de 64 bits · unos 190 MB · <a href="https://github.com/DisasterM4S/launcher-diy/releases/latest">novedades de la última versión</a> · <a href="NOVEDADES.md">todas las novedades</a><br>
   📱 ¿Vienes de Instagram o TikTok? Guarda esta página y ábrela en tu PC: en el móvil no funciona.
 </p>
 
