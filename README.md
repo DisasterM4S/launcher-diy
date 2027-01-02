@@ -50,6 +50,7 @@ No desactives el antivirus ni ninguna protección de Windows. Si sale «Windows 
 | | |
 | --- | --- |
 | 📚 **Biblioteca** | Todos tus juegos por consola, con sus carátulas. Los archivos no se mueven de su sitio. |
+| 💻 **Juegos de fans para PC** | Arrastra la carpeta de Pokémon Z o Pokémon Añil y juega sin emulador, con tu equipo, tus medallas y copias de la partida. |
 | 🎲 **Randomizador** | Iniciales, salvajes, entrenadores, objetos y mucho más, de Game Boy a 3DS. Tu juego original no se toca. |
 | 🤝 **La misma partida** | Comparte tu código y tus amigos tendrán exactamente el mismo randomizado. |
 | 💀 **Nuzlocke** | Capturas por zona, muerte permanente, viales, ruleta y cartas de medalla. Cada juego admite unas opciones. |
@@ -76,6 +77,7 @@ No desactives el antivirus ni ninguna protección de Windows. Si sale «Windows 
 | Wii U | Cemu |
 | Switch | Eden |
 | Switch 2 (experimental) | Eglantine, Lichii o Fritchii |
+| PC (juegos de fans) | No hace falta ninguno |
 
 Para los demás emuladores, «Configurar emulador» busca los que ya tengas en el PC o te lleva a su página oficial.
 
